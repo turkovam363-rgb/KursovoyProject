@@ -68,7 +68,7 @@ namespace Курсовой_проект.ViewModels
 
         private void ExecuteGallery(object? parameter)
         {
-            _mainViewModel.DialogService.ShowMessage("Sweet Candies", "Галерея CG-артов находится в разработке!");
+            _mainViewModel.CurrentView = new GalleryViewModel(_mainViewModel, this);
         }
     }
 }

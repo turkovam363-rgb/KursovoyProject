@@ -35,6 +35,9 @@
                         <DataTrigger Binding="{Binding CurrentBackground}" Value="">
                             <Setter Property="Source" Value="{x:Null}" />
                         </DataTrigger>
+                        <DataTrigger Binding="{Binding CurrentBackground}" Value="{x:Null}">
+                            <Setter Property="Source" Value="{x:Null}" />
+                        </DataTrigger>
                     </Style.Triggers>
                 </Style>
             </Image.Style>
@@ -54,6 +57,7 @@
                             <Setter Property="Visibility" Value="Collapsed"/>
                         </DataTrigger>
                         <DataTrigger Binding="{Binding CurrentSprite}" Value="{x:Null}">
+                            <Setter Property="Source" Value="{x:Null}" />
                             <Setter Property="Visibility" Value="Collapsed"/>
                         </DataTrigger>
                     </Style.Triggers>
@@ -278,8 +282,7 @@
                                 </Style.Triggers>
                             </Style>
                         </Border.Style>
-                        <Image Source="{Binding CurrentPortrait}"
-                               Stretch="UniformToFill"
+                        <Image Stretch="UniformToFill"
                                HorizontalAlignment="Center"
                                VerticalAlignment="Top"
                                RenderOptions.BitmapScalingMode="HighQuality">
@@ -288,6 +291,9 @@
                                     <Setter Property="Source" Value="{Binding CurrentPortrait}"/>
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding CurrentPortrait}" Value="">
+                                            <Setter Property="Source" Value="{x:Null}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding CurrentPortrait}" Value="{x:Null}">
                                             <Setter Property="Source" Value="{x:Null}"/>
                                         </DataTrigger>
                                     </Style.Triggers>

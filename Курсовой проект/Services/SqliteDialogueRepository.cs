@@ -28,7 +28,7 @@ namespace Курсовой_проект.Services
                     connection.Open();
                     var command = connection.CreateCommand();
                     command.CommandText = @"
-                        SELECT c.Name, d.Text, d.BackgroundPath, d.MusicPath, d.SpritePath
+                        SELECT c.Name, d.Text, d.BackgroundPath, d.MusicPath, d.SpritePath, d.PortraitPath
                         FROM Dialogues d
                         LEFT JOIN Characters c ON d.CharacterId = c.Id
                         ORDER BY d.Id";
@@ -49,6 +49,7 @@ namespace Курсовой_проект.Services
                                 BackgroundPath = reader.IsDBNull(2) ? string.Empty : reader.GetString(2),
                                 MusicPath = reader.IsDBNull(3) ? string.Empty : reader.GetString(3),
                                 SpritePath = reader.IsDBNull(4) ? string.Empty : reader.GetString(4),
+                                PortraitPath = reader.IsDBNull(5) ? string.Empty : reader.GetString(5),
                                 IsChapterTitle = isChapter
                             });
                         }

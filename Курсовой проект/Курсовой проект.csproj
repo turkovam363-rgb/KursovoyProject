@@ -208,7 +208,7 @@
 
 	<ItemGroup>
 		<None Update="бд\sweetcandies.db">
-			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
 

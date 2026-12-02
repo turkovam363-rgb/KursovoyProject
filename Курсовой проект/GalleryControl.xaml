@@ -1,0 +1,264 @@
+﻿<UserControl x:Class="Курсовой_проект.GalleryControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             MinHeight="720" MinWidth="1280"
+             MaxHeight="1080" MaxWidth="1920"
+             d:DesignHeight="720" d:DesignWidth="1280">
+
+    <UserControl.Resources>
+        <Style x:Key="PinkButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FFFF69B4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BtnBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="#FFFFB6C1"
+                                BorderThickness="2"
+                                CornerRadius="25">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#FFFF1493" BlurRadius="14" ShadowDepth="0" Opacity="0.8"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#FFFF1493"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#FFC71585"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GalleryCardButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="12"/>
+            <Setter Property="Width" Value="210"/>
+            <Setter Property="Height" Value="145"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="CardBorder"
+                                Background="#66FFF0F5"
+                                BorderBrush="#FFFF69B4"
+                                BorderThickness="2"
+                                CornerRadius="14"
+                                Padding="6">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#FFFF1493" BlurRadius="16" ShadowDepth="0" Opacity="0.85"/>
+                            </Border.Effect>
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsUnlocked}" Value="False">
+                                <Setter Property="Cursor" Value="Arrow"/>
+                                <Setter TargetName="CardBorder" Property="Background" Value="#663B1427"/>
+                                <Setter TargetName="CardBorder" Property="BorderBrush" Value="#88FF69B4"/>
+                                <Setter TargetName="CardBorder" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#FFFF1493" BlurRadius="10" ShadowDepth="0" Opacity="0.35"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsUnlocked}" Value="True"/>
+                                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter TargetName="CardBorder" Property="BorderBrush" Value="#FFFFFFFF"/>
+                                <Setter TargetName="CardBorder" Property="Background" Value="#99FFF0F5"/>
+                                <Setter TargetName="CardBorder" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#FFFF1493" BlurRadius="24" ShadowDepth="0" Opacity="1.0"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </MultiDataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <UserControl.Background>
+        <ImageBrush ImageSource="/изображения и спрайты/фон настроек.jpg" Stretch="UniformToFill"/>
+    </UserControl.Background>
+
+    <Grid>
+        <Border Padding="35"
+                Background="#B88C2D5A"
+                BorderBrush="#FFFF69B4"
+                BorderThickness="2.5"
+                CornerRadius="18"
+                Margin="50">
+            <Border.Effect>
+                <DropShadowEffect Color="#FFFF1493" BlurRadius="22" ShadowDepth="0" Opacity="0.7"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,18">
+                    <TextBlock Text="ГАЛЕРЕЯ"
+                               Foreground="White"
+                               FontSize="36"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="#FFFF1493" BlurRadius="14" ShadowDepth="0" Opacity="0.95"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                    <TextBlock Text="{Binding ProgressText}"
+                               Foreground="#FFFFE4EC"
+                               FontSize="16"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="6">
+                    <ItemsControl ItemsSource="{Binding Items}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel HorizontalAlignment="Center"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource GalleryCardButtonStyle}"
+                                        Command="{Binding DataContext.OpenImageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}">
+                                    <Grid ClipToBounds="True">
+                                        <Border CornerRadius="8" ClipToBounds="True">
+                                            <Image Stretch="Uniform"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   RenderOptions.BitmapScalingMode="HighQuality">
+                                                <Image.Style>
+                                                    <Style TargetType="Image">
+                                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                                        <Setter Property="Source" Value="{x:Null}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsUnlocked}" Value="True">
+                                                                <Setter Property="Visibility" Value="Visible"/>
+                                                                <Setter Property="Source" Value="{Binding ImagePath}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Image.Style>
+                                            </Image>
+                                        </Border>
+
+                                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <StackPanel.Style>
+                                                <Style TargetType="StackPanel">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsUnlocked}" Value="True">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </StackPanel.Style>
+                                            <TextBlock Text="🔒"
+                                                       FontSize="30"
+                                                       HorizontalAlignment="Center"
+                                                       Foreground="#FFFFB6C1"/>
+                                            <TextBlock Text="Закрыто"
+                                                       FontSize="14"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#FFFFD1DC"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <Button Grid.Row="2"
+                        Content="НАЗАД"
+                        Command="{Binding BackCommand}"
+                        Width="200"
+                        Height="50"
+                        Margin="0,20,0,0"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource PinkButtonStyle}"/>
+            </Grid>
+        </Border>
+
+        <Grid Panel.ZIndex="20">
+            <Grid.Style>
+                <Style TargetType="Grid">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsPreviewOpen}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Grid.Style>
+
+            <Border Background="#D91A0812">
+                <Border.InputBindings>
+                    <MouseBinding MouseAction="LeftClick" Command="{Binding ClosePreviewCommand}"/>
+                </Border.InputBindings>
+            </Border>
+
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Border Background="#CC2D0E1E"
+                        BorderBrush="#FFFF69B4"
+                        BorderThickness="3"
+                        CornerRadius="16"
+                        Padding="14">
+                    <Border.Effect>
+                        <DropShadowEffect Color="#FFFF1493" BlurRadius="28" ShadowDepth="0" Opacity="0.95"/>
+                    </Border.Effect>
+                    <Image MaxWidth="980"
+                           MaxHeight="540"
+                           Stretch="Uniform"
+                           RenderOptions.BitmapScalingMode="HighQuality">
+                        <Image.Style>
+                            <Style TargetType="Image">
+                                <Setter Property="Source" Value="{Binding SelectedImagePath}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedImagePath}" Value="">
+                                        <Setter Property="Source" Value="{x:Null}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding SelectedImagePath}" Value="{x:Null}">
+                                        <Setter Property="Source" Value="{x:Null}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>
+                    </Image>
+                </Border>
+
+                <Button Content="ЗАКРЫТЬ"
+                        Command="{Binding ClosePreviewCommand}"
+                        Width="180"
+                        Height="44"
+                        Margin="0,18,0,0"
+                        HorizontalAlignment="Center"
+                        Style="{StaticResource PinkButtonStyle}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>
