@@ -13,8 +13,6 @@ namespace Курсовой_проект.Models
         public class GameSettings : INotifyPropertyChanged
         {
             private double _volume = 1.0;
-            private double _effectsVolume = 1.0;
-            private double _uiVolume = 1.0;
             private bool _isMusicMuted = false;
             private double _textSpeed = 50.0;
             private double _autoReadSpeed = 2.0;
@@ -29,18 +27,6 @@ namespace Курсовой_проект.Models
             {
                 get => _volume;
                 set { if (_volume != value) { _volume = value; OnPropertyChanged(); } }
-            }
-
-            public double EffectsVolume
-            {
-                get => _effectsVolume;
-                set { if (_effectsVolume != value) { _effectsVolume = value; OnPropertyChanged(); } }
-            }
-
-            public double UiVolume
-            {
-                get => _uiVolume;
-                set { if (_uiVolume != value) { _uiVolume = value; OnPropertyChanged(); } }
             }
 
             public bool IsMusicMuted

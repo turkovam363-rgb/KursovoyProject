@@ -1,9 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Windows.Media;
-using Курсовой_проект.Models;
 using Курсовой_проект.Models.Курсовой_проект.Models;
 
 namespace Курсовой_проект.Services
@@ -11,10 +9,7 @@ namespace Курсовой_проект.Services
     public static class AudioService
     {
         private static readonly MediaPlayer _bgmPlayer = new MediaPlayer();
-        private static readonly List<MediaPlayer> _activeEffectPlayers = new List<MediaPlayer>();
         private static double _musicVolume = 0.5;
-        private static double _effectsVolume = 1.0;
-        private static double _uiVolume = 1.0;
         private static string _currentSceneMusicPath = string.Empty;
         private static string _pendingMusicFullPath = string.Empty;
         private static bool _isMuted = false;
@@ -36,24 +31,10 @@ namespace Курсовой_проект.Services
             }
         }
 
-        public static double EffectsVolume
-        {
-            get => _effectsVolume;
-            set => _effectsVolume = Math.Clamp(value, 0.0, 1.0);
-        }
-
-        public static double UiVolume
-        {
-            get => _uiVolume;
-            set => _uiVolume = Math.Clamp(value, 0.0, 1.0);
-        }
-
         public static void ApplySettings(GameSettings settings)
         {
             if (settings == null) return;
             _musicVolume = settings.Volume <= 0.0 ? 0.5 : Math.Clamp(settings.Volume, 0.0, 1.0);
-            _effectsVolume = Math.Clamp(settings.EffectsVolume, 0.0, 1.0);
-            _uiVolume = Math.Clamp(settings.UiVolume, 0.0, 1.0);
             _isMuted = settings.IsMusicMuted;
             _bgmPlayer.Volume = _isMuted ? 0.0 : _musicVolume;
         }
@@ -122,58 +103,6 @@ namespace Курсовой_проект.Services
             catch (Exception ex)
             {
                 Debug.WriteLine($"Ошибка переключения звука: {ex.Message}");
-            }
-        }
-
-        public static void PlayEffect(string fileName)
-        {
-            PlayOneShot(fileName, _effectsVolume);
-        }
-
-        public static void PlayUiEffect(string fileName)
-        {
-            PlayOneShot(fileName, _uiVolume);
-        }
-
-        private static void PlayOneShot(string fileName, double volume)
-        {
-            if (string.IsNullOrWhiteSpace(fileName) || volume <= 0.0) return;
-
-            try
-            {
-                string fullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "аудио", fileName);
-                if (!File.Exists(fullPath))
-                {
-                    Debug.WriteLine($"Файл эффекта не найден: {fullPath}");
-                    return;
-                }
-
-                var effectPlayer = new MediaPlayer();
-                effectPlayer.Volume = volume;
-                _activeEffectPlayers.Add(effectPlayer);
-
-                void Cleanup(object? sender, EventArgs args)
-                {
-                    effectPlayer.MediaEnded -= Cleanup;
-                    effectPlayer.MediaFailed -= OnEffectFailed;
-                    effectPlayer.Close();
-                    _activeEffectPlayers.Remove(effectPlayer);
-                }
-
-                void OnEffectFailed(object? sender, ExceptionEventArgs args)
-                {
-                    Debug.WriteLine($"Ошибка воспроизведения эффекта: {args.ErrorException?.Message}");
-                    Cleanup(sender, EventArgs.Empty);
-                }
-
-                effectPlayer.MediaEnded += Cleanup;
-                effectPlayer.MediaFailed += OnEffectFailed;
-                effectPlayer.Open(new Uri(fullPath, UriKind.Absolute));
-                effectPlayer.Play();
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine($"Ошибка эффекта: {ex.Message}");
             }
         }
 

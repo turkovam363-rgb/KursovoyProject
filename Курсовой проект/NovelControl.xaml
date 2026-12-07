@@ -3,7 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:Services="clr-namespace:Курсовой_проект.Services"
              mc:Ignorable="d" 
              Focusable="True"
              d:DesignHeight="720" d:DesignWidth="1280">
@@ -18,7 +17,11 @@
         <KeyBinding Key="Escape" Command="{Binding ReturnToMenuCommand}" />
     </UserControl.InputBindings>
 
-    <Grid Background="Black">
+    <Grid x:Name="RootGameGrid" Background="Black" ClipToBounds="True">
+        <Grid.RenderTransform>
+            <TranslateTransform x:Name="ScreenShakeTransform" X="0" Y="0"/>
+        </Grid.RenderTransform>
+
         <Grid.InputBindings>
             <MouseBinding MouseAction="LeftClick" Command="{Binding NextDialogueCommand}" />
         </Grid.InputBindings>
@@ -43,29 +46,38 @@
             </Image.Style>
         </Image>
 
-        <Image Stretch="Uniform"
-               VerticalAlignment="Bottom"
-               HorizontalAlignment="Center"
-               RenderOptions.BitmapScalingMode="HighQuality">
-            <Image.Style>
-                <Style TargetType="Image">
-                    <Setter Property="Source" Value="{Binding CurrentSprite}"/>
-                    <Setter Property="Opacity" Value="1.0"/>
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding CurrentSprite}" Value="">
-                            <Setter Property="Source" Value="{x:Null}" />
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                        </DataTrigger>
-                        <DataTrigger Binding="{Binding CurrentSprite}" Value="{x:Null}">
-                            <Setter Property="Source" Value="{x:Null}" />
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Image.Style>
-        </Image>
+        <Grid ClipToBounds="True" Panel.ZIndex="1">
+            <Image Stretch="Uniform"
+                   VerticalAlignment="Bottom"
+                   HorizontalAlignment="Center"
+                   RenderOptions.BitmapScalingMode="HighQuality"
+                   RenderTransformOrigin="0.5,1.0">
+                <Image.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform ScaleX="0.72" ScaleY="0.72"/>
+                        <TranslateTransform X="0" Y="-95"/>
+                    </TransformGroup>
+                </Image.RenderTransform>
+                <Image.Style>
+                    <Style TargetType="Image">
+                        <Setter Property="Source" Value="{Binding CurrentSprite}"/>
+                        <Setter Property="Opacity" Value="1.0"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding CurrentSprite}" Value="">
+                                <Setter Property="Source" Value="{x:Null}" />
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding CurrentSprite}" Value="{x:Null}">
+                                <Setter Property="Source" Value="{x:Null}" />
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+        </Grid>
 
-        <Grid>
+        <Grid Panel.ZIndex="2">
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
@@ -320,7 +332,7 @@
 
                         <Grid Grid.Row="1">
                             <TextBlock Text="{Binding DialogueText}" 
-                                       FontSize="{Binding Source={x:Static Services:SettingsService.Current}, Path=TextSize}" 
+                                       FontSize="{Binding DialogueTextSize}" 
                                        TextWrapping="Wrap">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
@@ -328,7 +340,7 @@
                                         <Style.Triggers>
                                             <MultiDataTrigger>
                                                 <MultiDataTrigger.Conditions>
-                                                    <Condition Binding="{Binding Source={x:Static Services:SettingsService.Current}, Path=HighlightReadText}" Value="True"/>
+                                                    <Condition Binding="{Binding HighlightReadText}" Value="True"/>
                                                     <Condition Binding="{Binding IsCurrentLineAlreadyRead}" Value="True"/>
                                                 </MultiDataTrigger.Conditions>
                                                 <Setter Property="Foreground" Value="#FF888888"/>
@@ -381,26 +393,70 @@
                     </Style.Triggers>
                 </Style>
             </Grid.Style>
-            <Grid Background="#FF050505"/>
+
+            <Grid>
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Background">
+                            <Setter.Value>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#050807" Offset="0.0"/>
+                                    <GradientStop Color="#0D1F1A" Offset="0.55"/>
+                                    <GradientStop Color="#040706" Offset="1.0"/>
+                                </LinearGradientBrush>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsAct2}" Value="False">
+                                <Setter Property="Background" Value="#FF050505"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+            </Grid>
+
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                <TextBlock Text="АКТ 1"
+                <TextBlock Text="{Binding ChapterNumberText}"
                            FontSize="28"
                            FontFamily="Georgia"
-                           Foreground="#FFFFB6C1"
                            HorizontalAlignment="Center"
                            Margin="0,0,0,6">
-                    <TextBlock.Effect>
-                        <DropShadowEffect Color="#FFFF1493" BlurRadius="14" ShadowDepth="0" Opacity="0.85"/>
-                    </TextBlock.Effect>
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="#6B9E8E"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsAct2}" Value="False">
+                                    <Setter Property="Foreground" Value="#FFFFB6C1"/>
+                                    <Setter Property="Effect">
+                                        <Setter.Value>
+                                            <DropShadowEffect Color="#FFFF1493" BlurRadius="14" ShadowDepth="0" Opacity="0.85"/>
+                                        </Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
                 </TextBlock>
-                <TextBlock Text="Формовка"
+
+                <TextBlock Text="{Binding ChapterTitleText}"
                            FontSize="72"
                            FontFamily="Gabriola"
-                           Foreground="#FFFF69B4"
                            HorizontalAlignment="Center">
-                    <TextBlock.Effect>
-                        <DropShadowEffect Color="#FFFF1493" BlurRadius="26" ShadowDepth="0" Opacity="0.95"/>
-                    </TextBlock.Effect>
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="#E3ECE8"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsAct2}" Value="False">
+                                    <Setter Property="Foreground" Value="#FFFF69B4"/>
+                                    <Setter Property="Effect">
+                                        <Setter.Value>
+                                            <DropShadowEffect Color="#FFFF1493" BlurRadius="26" ShadowDepth="0" Opacity="0.95"/>
+                                        </Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
                 </TextBlock>
             </StackPanel>
         </Grid>

@@ -15,9 +15,6 @@ using System.Windows.Shapes;
 
 namespace Курсовой_проект
 {
-    /// <summary>
-    /// Логика взаимодействия для SettingsControl.xaml
-    /// </summary>
     public partial class SettingsControl : UserControl
     {
         public SettingsControl()

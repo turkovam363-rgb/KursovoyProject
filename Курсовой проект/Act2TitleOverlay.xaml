@@ -1,0 +1,39 @@
+﻿<UserControl x:Class="Курсовой_проект.Act2TitleOverlay"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="720" d:DesignWidth="1280">
+    <UserControl.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#050807" Offset="0.0"/>
+            <GradientStop Color="#0D1F1A" Offset="0.55"/>
+            <GradientStop Color="#040706" Offset="1.0"/>
+        </LinearGradientBrush>
+    </UserControl.Background>
+
+    <Grid>
+        <Border Width="760" BorderBrush="#2E5A4C" BorderThickness="0,1,0,1" Padding="0,36" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock Text="АКТ II" 
+                           Foreground="#6B9E8E" 
+                           FontSize="22" 
+                           FontWeight="SemiBold" 
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,10"/>
+                <TextBlock Text="КОНСЕРВАЦИЯ" 
+                           Foreground="#E3ECE8" 
+                           FontSize="54" 
+                           FontWeight="Bold" 
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,14"/>
+                <TextBlock Text="Семь лет спустя" 
+                           Foreground="#8BA89E" 
+                           FontSize="22" 
+                           FontStyle="Italic" 
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

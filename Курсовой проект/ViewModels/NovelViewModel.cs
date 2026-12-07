@@ -29,14 +29,34 @@ namespace Курсовой_проект.ViewModels
         private bool _isCurrentLineAlreadyRead;
         private bool _isTextFinished;
         private bool _isChapterTitle;
+        private bool _isAct2;
+        private int _dialogueTextSize = SettingsService.Current.TextSize;
+        private bool _highlightReadText = SettingsService.Current.HighlightReadText;
 
         private string _characterName = string.Empty;
         private string _dialogueText = string.Empty;
         private string _currentBackground = string.Empty;
         private string _currentSprite = string.Empty;
         private string _currentPortrait = string.Empty;
+        private string _chapterNumberText = string.Empty;
+        private string _chapterTitleText = string.Empty;
+        private string _chapterSubtitleText = string.Empty;
+
+        public event Action<int, double>? ScreenShakeRequested;
 
         public bool IsStoryLoaded => _storyContent.Count > 0;
+
+        public int DialogueTextSize
+        {
+            get => _dialogueTextSize;
+            set { if (_dialogueTextSize != value) { _dialogueTextSize = value; OnPropertyChanged(); } }
+        }
+
+        public bool HighlightReadText
+        {
+            get => _highlightReadText;
+            set { if (_highlightReadText != value) { _highlightReadText = value; OnPropertyChanged(); } }
+        }
 
         public string CharacterName
         {
@@ -121,6 +141,30 @@ namespace Курсовой_проект.ViewModels
             set { _isChapterTitle = value; OnPropertyChanged(); }
         }
 
+        public bool IsAct2
+        {
+            get => _isAct2;
+            set { _isAct2 = value; OnPropertyChanged(); }
+        }
+
+        public string ChapterNumberText
+        {
+            get => _chapterNumberText;
+            set { _chapterNumberText = value; OnPropertyChanged(); }
+        }
+
+        public string ChapterTitleText
+        {
+            get => _chapterTitleText;
+            set { _chapterTitleText = value; OnPropertyChanged(); }
+        }
+
+        public string ChapterSubtitleText
+        {
+            get => _chapterSubtitleText;
+            set { _chapterSubtitleText = value; OnPropertyChanged(); }
+        }
+
         public ICommand NextDialogueCommand { get; }
         public ICommand SaveCommand { get; }
         public ICommand OpenLoadMenuCommand { get; }
@@ -159,6 +203,12 @@ namespace Курсовой_проект.ViewModels
             ShowCurrentStep();
         }
 
+        private void RefreshSettingsBindings()
+        {
+            DialogueTextSize = SettingsService.Current.TextSize;
+            HighlightReadText = SettingsService.Current.HighlightReadText;
+        }
+
         private void InitializeNovelTimers()
         {
             _textTimer.Tick += TextTimer_Tick;
@@ -172,8 +222,48 @@ namespace Курсовой_проект.ViewModels
             _storyContent = _mainViewModel.DialogueRepository.GetStoryContent() ?? new List<DialogueStep>();
         }
 
+        private void UpdateChapterHeader(DialogueStep step)
+        {
+            string sourceText = step.Text ?? string.Empty;
+            bool act2Detected = step.Id >= 1000
+                || sourceText.StartsWith("АКТ 2", StringComparison.OrdinalIgnoreCase)
+                || sourceText.StartsWith("АКТ II", StringComparison.OrdinalIgnoreCase);
+
+            IsAct2 = act2Detected;
+
+            if (act2Detected)
+            {
+                ChapterNumberText = "АКТ II";
+                ChapterTitleText = "Консервация";
+                ChapterSubtitleText = "Семь лет спустя";
+            }
+            else
+            {
+                ChapterNumberText = "АКТ 1";
+                ChapterTitleText = "Формовка";
+                ChapterSubtitleText = string.Empty;
+            }
+        }
+
+        private void TriggerSceneEffects(DialogueStep step, bool allowShake)
+        {
+            if (!allowShake) return;
+
+            string bg = step.BackgroundPath ?? string.Empty;
+            if (bg.Contains("фон_зеркало_скример", StringComparison.OrdinalIgnoreCase))
+            {
+                ScreenShakeRequested?.Invoke(500, 18);
+            }
+            else if (bg.Contains("фон_вспышка_камеры", StringComparison.OrdinalIgnoreCase))
+            {
+                ScreenShakeRequested?.Invoke(180, 6);
+            }
+        }
+
         private void ShowCurrentStep()
         {
+            RefreshSettingsBindings();
+
             if (_currentStepIndex >= 0 && _currentStepIndex < _storyContent.Count)
             {
                 _textTimer.Stop();
@@ -186,6 +276,7 @@ namespace Курсовой_проект.ViewModels
                 CurrentSprite = step.SpritePath;
                 CurrentPortrait = step.PortraitPath;
                 IsChapterTitle = step.IsChapterTitle;
+                UpdateChapterHeader(step);
 
                 _wasCurrentStepAlreadyRead = ReadHistoryService.IsRead(step.Id);
                 IsCurrentLineAlreadyRead = _wasCurrentStepAlreadyRead;
@@ -197,6 +288,8 @@ namespace Курсовой_проект.ViewModels
                     AudioService.PlayBackgroundMusic(step.MusicPath);
                     _lastPlayedMusic = step.MusicPath;
                 }
+
+                TriggerSceneEffects(step, true);
 
                 _fullTargetText = step.Text ?? string.Empty;
                 _currentLeftCharIndex = 0;
@@ -225,6 +318,7 @@ namespace Курсовой_проект.ViewModels
 
         private void ShowStepForSkip(DialogueStep step)
         {
+            RefreshSettingsBindings();
             _textTimer.Stop();
             _autoReadDelayTimer.Stop();
 
@@ -233,6 +327,7 @@ namespace Курсовой_проект.ViewModels
             CurrentSprite = step.SpritePath;
             CurrentPortrait = step.PortraitPath;
             IsChapterTitle = step.IsChapterTitle;
+            UpdateChapterHeader(step);
 
             _wasCurrentStepAlreadyRead = ReadHistoryService.IsRead(step.Id);
             IsCurrentLineAlreadyRead = _wasCurrentStepAlreadyRead;
@@ -243,6 +338,8 @@ namespace Курсовой_проект.ViewModels
                 AudioService.PlayBackgroundMusic(step.MusicPath);
                 _lastPlayedMusic = step.MusicPath;
             }
+
+            TriggerSceneEffects(step, false);
 
             _fullTargetText = step.Text ?? string.Empty;
             _currentLeftCharIndex = _fullTargetText.Length;

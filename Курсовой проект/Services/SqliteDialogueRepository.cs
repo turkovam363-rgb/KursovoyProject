@@ -9,6 +9,33 @@ namespace Курсовой_проект.Services
 {
     public class SqliteDialogueRepository : IDialogueRepository
     {
+        private static string NormalizeAssetPath(string rawPath)
+        {
+            if (string.IsNullOrWhiteSpace(rawPath))
+            {
+                return string.Empty;
+            }
+
+            string trimmed = rawPath.Trim().Replace('\\', '/');
+
+            if (trimmed.StartsWith("pack://", StringComparison.OrdinalIgnoreCase))
+            {
+                return trimmed;
+            }
+
+            if (trimmed.StartsWith("/"))
+            {
+                trimmed = trimmed.TrimStart('/');
+            }
+
+            if (!trimmed.StartsWith("изображения и спрайты/", StringComparison.OrdinalIgnoreCase))
+            {
+                trimmed = $"изображения и спрайты/{trimmed}";
+            }
+
+            return $"pack://application:,,,/{trimmed}";
+        }
+
         public List<DialogueStep> GetStoryContent()
         {
             var story = new List<DialogueStep>();
@@ -28,28 +55,35 @@ namespace Курсовой_проект.Services
                     connection.Open();
                     var command = connection.CreateCommand();
                     command.CommandText = @"
-                        SELECT c.Name, d.Text, d.BackgroundPath, d.MusicPath, d.SpritePath, d.PortraitPath
+                        SELECT d.Id, c.Name, d.Text, d.BackgroundPath, d.MusicPath, d.SpritePath, d.PortraitPath
                         FROM Dialogues d
                         LEFT JOIN Characters c ON d.CharacterId = c.Id
                         ORDER BY d.Id";
 
                     using (var reader = command.ExecuteReader())
                     {
-                        int idCounter = 1;
                         while (reader.Read())
                         {
-                            string text = reader.IsDBNull(1) ? string.Empty : reader.GetString(1);
-                            bool isChapter = text.StartsWith("АКТ 1", StringComparison.OrdinalIgnoreCase);
+                            int dbId = reader.IsDBNull(0) ? story.Count + 1 : reader.GetInt32(0);
+                            string text = reader.IsDBNull(2) ? string.Empty : reader.GetString(2);
+                            bool isChapter = text.StartsWith("АКТ 1", StringComparison.OrdinalIgnoreCase)
+                                || text.StartsWith("АКТ 2", StringComparison.OrdinalIgnoreCase)
+                                || text.StartsWith("АКТ II", StringComparison.OrdinalIgnoreCase);
+
+                            string rawBg = reader.IsDBNull(3) ? string.Empty : reader.GetString(3);
+                            string rawMusic = reader.IsDBNull(4) ? string.Empty : reader.GetString(4);
+                            string rawSprite = reader.IsDBNull(5) ? string.Empty : reader.GetString(5);
+                            string rawPortrait = reader.IsDBNull(6) ? string.Empty : reader.GetString(6);
 
                             story.Add(new DialogueStep
                             {
-                                Id = idCounter++,
-                                CharacterName = reader.IsDBNull(0) ? string.Empty : reader.GetString(0),
+                                Id = dbId,
+                                CharacterName = reader.IsDBNull(1) ? string.Empty : reader.GetString(1),
                                 Text = text,
-                                BackgroundPath = reader.IsDBNull(2) ? string.Empty : reader.GetString(2),
-                                MusicPath = reader.IsDBNull(3) ? string.Empty : reader.GetString(3),
-                                SpritePath = reader.IsDBNull(4) ? string.Empty : reader.GetString(4),
-                                PortraitPath = reader.IsDBNull(5) ? string.Empty : reader.GetString(5),
+                                BackgroundPath = NormalizeAssetPath(rawBg),
+                                MusicPath = rawMusic,
+                                SpritePath = NormalizeAssetPath(rawSprite),
+                                PortraitPath = NormalizeAssetPath(rawPortrait),
                                 IsChapterTitle = isChapter
                             });
                         }

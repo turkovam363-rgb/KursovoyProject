@@ -11,6 +11,10 @@
 
 	<ItemGroup>
 		<None Remove="аудио\barradeen-the-girl-i-havent-met.mp3" />
+		<None Remove="аудио\bgm_act2_depression.mp3" />
+		<None Remove="аудио\bgm_act2_mirror_drone.mp3" />
+		<None Remove="аудио\bgm_act2_night_rain.mp3" />
+		<None Remove="аудио\bgm_act2_scandal.mp3" />
 		<None Remove="аудио\bg_music.mp3" />
 		<None Remove="аудио\bgm_childhood.mp3" />
 		<None Remove="аудио\bgm_debut_hype.mp3" />
@@ -24,10 +28,15 @@
 		<None Remove="изображения и спрайты\дебют_сцена_для_галер.jpg" />
 		<None Remove="изображения и спрайты\иконка.ico" />
 		<None Remove="изображения и спрайты\мама_спрайт.png" />
+		<None Remove="изображения и спрайты\соен_акт2_озлобленная.png" />
+		<None Remove="изображения и спрайты\соен_акт2_ярость.png" />
 		<None Remove="изображения и спрайты\соен_грустная.png" />
 		<None Remove="изображения и спрайты\соен_дебют.png" />
 		<None Remove="изображения и спрайты\соен_серьезная.png" />
 		<None Remove="изображения и спрайты\соен_улыбка.png" />
+		<None Remove="изображения и спрайты\сунхи_акт2_апатия.png" />
+		<None Remove="изображения и спрайты\сунхи_акт2_капюшон.png" />
+		<None Remove="изображения и спрайты\сунхи_акт2_отчаяние.png" />
 		<None Remove="изображения и спрайты\сунхи_дебют.png" />
 		<None Remove="изображения и спрайты\сунхи_обычная.png" />
 		<None Remove="изображения и спрайты\сунхи_радость.png" />
@@ -40,18 +49,29 @@
 		<None Remove="изображения и спрайты\фон настроек.jpg" />
 		<None Remove="изображения и спрайты\фон сохранения и загрузки.jpg" />
 		<None Remove="изображения и спрайты\фон.jpg" />
+		<None Remove="изображения и спрайты\фон_ванная_зеркало.jpg" />
+		<None Remove="изображения и спрайты\фон_вспышка_камеры.jpg" />
 		<None Remove="изображения и спрайты\фон_гримерка.jpg" />
 		<None Remove="изображения и спрайты\фон_закулисье.jpg" />
+		<None Remove="изображения и спрайты\фон_зеркало_скример.jpg" />
+		<None Remove="изображения и спрайты\фон_кабинет_директора.jpg" />
 		<None Remove="изображения и спрайты\фон_ночной_город.jpg" />
+		<None Remove="изображения и спрайты\фон_ночной_магазин.jpg" />
+		<None Remove="изображения и спрайты\фон_общежитие_ночь.jpg" />
+		<None Remove="изображения и спрайты\фон_репетиционная_мрак.jpg" />
 		<None Remove="изображения и спрайты\фон_студия_тренировка.jpg" />
+		<None Remove="изображения и спрайты\хан_акт2_ярость.png" />
 		<None Remove="изображения и спрайты\хан_дебют_недовольный.png" />
 		<None Remove="изображения и спрайты\хан_недовольный.png" />
 		<None Remove="изображения и спрайты\хан_холодный.png" />
+		<None Remove="изображения и спрайты\хана_акт2_высомерие.png" />
+		<None Remove="изображения и спрайты\хана_акт2_раздражение.png" />
 		<None Remove="изображения и спрайты\хана_веселая.png" />
 		<None Remove="изображения и спрайты\хана_дебют.png" />
 		<None Remove="изображения и спрайты\хана_злится.png" />
 		<None Remove="изображения и спрайты\хана_подмигивает.png" />
 		<None Remove="изображения и спрайты\чиби героиня.png" />
+		<None Remove="изображения и спрайты\юри_акт2_холодная.png" />
 		<None Remove="изображения и спрайты\юри_дебют.png" />
 		<None Remove="изображения и спрайты\юри_испуг.png" />
 		<None Remove="изображения и спрайты\юри_стесняется.png" />
@@ -61,6 +81,15 @@
 	<ItemGroup>
 		<Content Include="аудио\barradeen-the-girl-i-havent-met.mp3">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="аудио\bgm_act2_mirror_drone.mp3">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="аудио\bgm_act2_night_rain.mp3">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="аудио\bgm_act2_scandal.mp3">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</Content>
 		<Content Include="аудио\bg_music.mp3">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -83,6 +112,54 @@
 		<Content Include="аудио\клик.wav">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</Content>
+		<Resource Include="изображения и спрайты\соен_акт2_озлобленная.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\соен_акт2_ярость.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\сунхи_акт2_апатия.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\сунхи_акт2_капюшон.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\сунхи_акт2_отчаяние.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_ванная_зеркало.jpg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_вспышка_камеры.jpg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_зеркало_скример.jpg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_кабинет_директора.jpg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_ночной_магазин.jpg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_общежитие_ночь.jpg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_репетиционная_мрак.jpg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\хан_акт2_ярость.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\хана_акт2_высомерие.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\хана_акт2_раздражение.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\юри_акт2_холодная.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
 	</ItemGroup>
 
 	<ItemGroup>
@@ -90,119 +167,122 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Content Include="аудио\bgm_act2_depression.mp3">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
 		<Resource Include="изображения и спрайты\акт1_название.jpg">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\бантик.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\героиня меню.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\дебют_сцена_для_галер.jpg">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\иконка.ico">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\мама_спрайт.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\соен_грустная.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\соен_дебют.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\соен_серьезная.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\соен_улыбка.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\сунхи_дебют.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\сунхи_обычная.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\сунхи_радость.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\сунхи_решимость.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\сунхи_тревога.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\сунхи_усталость.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\сцена1фон1.jpeg">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\сцена1фон2.jpeg">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\сцена1фон3_для_галереи.jpg">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\фон настроек.jpg">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\фон сохранения и загрузки.jpg">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\фон.jpg">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\фон_гримерка.jpg">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\фон_закулисье.jpg">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\фон_ночной_город.jpg">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\фон_студия_тренировка.jpg">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\хан_дебют_недовольный.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\хан_недовольный.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\хан_холодный.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\хана_веселая.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\хана_дебют.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\хана_злится.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\хана_подмигивает.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\чиби героиня.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\юри_дебют.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\юри_испуг.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\юри_стесняется.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\юри_улыбается.png">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 	</ItemGroup>
 

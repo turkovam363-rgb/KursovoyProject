@@ -26,36 +26,6 @@ namespace Курсовой_проект.ViewModels
             }
         }
 
-        public double EffectsVolume
-        {
-            get => SettingsService.Current.EffectsVolume;
-            set
-            {
-                if (SettingsService.Current.EffectsVolume != value)
-                {
-                    SettingsService.Current.EffectsVolume = value;
-                    OnPropertyChanged();
-                    SettingsService.Save();
-                    AudioService.EffectsVolume = value;
-                }
-            }
-        }
-
-        public double UiVolume
-        {
-            get => SettingsService.Current.UiVolume;
-            set
-            {
-                if (SettingsService.Current.UiVolume != value)
-                {
-                    SettingsService.Current.UiVolume = value;
-                    OnPropertyChanged();
-                    SettingsService.Save();
-                    AudioService.UiVolume = value;
-                }
-            }
-        }
-
         public bool IsMusicMuted
         {
             get => SettingsService.Current.IsMusicMuted;

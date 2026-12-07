@@ -61,14 +61,6 @@
                     <Slider Minimum="0" Maximum="1" TickFrequency="0.1" IsSnapToTickEnabled="True"
                             Value="{Binding Volume, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,15"/>
 
-                    <TextBlock Text="Громкость эффектов" Foreground="Black" FontSize="18" FontWeight="SemiBold"/>
-                    <Slider Minimum="0" Maximum="1" TickFrequency="0.1" IsSnapToTickEnabled="True"
-                            Value="{Binding EffectsVolume, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,15"/>
-
-                    <TextBlock Text="Громкость интерфейса" Foreground="Black" FontSize="18" FontWeight="SemiBold"/>
-                    <Slider Minimum="0" Maximum="1" TickFrequency="0.1" IsSnapToTickEnabled="True"
-                            Value="{Binding UiVolume, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,5,0,15"/>
-
                     <CheckBox Content="Отключить фоновую музыку" IsChecked="{Binding IsMusicMuted, Mode=TwoWay}" 
                               Foreground="Black" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,20"/>
 

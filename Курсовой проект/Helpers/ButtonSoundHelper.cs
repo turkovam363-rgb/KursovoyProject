@@ -1,5 +1,4 @@
 ﻿using System;
-using Курсовой_проект.Services;
 
 namespace Курсовой_проект.Helpers
 {
@@ -11,7 +10,6 @@ namespace Курсовой_проект.Helpers
 
         public static void PlayClick()
         {
-            AudioService.PlayUiEffect("клик.wav");
         }
     }
 }
