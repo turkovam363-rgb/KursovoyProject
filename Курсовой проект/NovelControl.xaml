@@ -19,7 +19,9 @@
 
     <Grid x:Name="RootGameGrid" Background="Black" ClipToBounds="True">
         <Grid.RenderTransform>
-            <TranslateTransform x:Name="ScreenShakeTransform" X="0" Y="0"/>
+            <TranslateTransform x:Name="ScreenShakeTransform"
+                              X="{Binding HateOverlay.ShakeX}"
+                              Y="{Binding HateOverlay.ShakeY}"/>
         </Grid.RenderTransform>
 
         <Grid.InputBindings>
@@ -76,6 +78,41 @@
                 </Image.Style>
             </Image>
         </Grid>
+
+        <ItemsControl ItemsSource="{Binding HateOverlay.Phrases}"
+                      Panel.ZIndex="8"
+                      IsHitTestVisible="False">
+            <ItemsControl.Style>
+                <Style TargetType="ItemsControl">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HateOverlay.IsActive}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ItemsControl.Style>
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas ClipToBounds="True"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemContainerStyle>
+                <Style TargetType="ContentPresenter">
+                    <Setter Property="Canvas.Left" Value="{Binding X}"/>
+                    <Setter Property="Canvas.Top" Value="{Binding Y}"/>
+                </Style>
+            </ItemsControl.ItemContainerStyle>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Text}"
+                               FontSize="{Binding FontSize}"
+                               Opacity="{Binding Opacity}"
+                               Foreground="{Binding Foreground}"
+                               FontWeight="ExtraBold"/>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
 
         <Grid Panel.ZIndex="2">
             <Grid.RowDefinitions>

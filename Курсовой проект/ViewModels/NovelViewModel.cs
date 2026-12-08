@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Input;
 using System.Windows.Threading;
+using Курсовой_проект;
 using Курсовой_проект.Commands;
 using Курсовой_проект.Models;
 using Курсовой_проект.Services;
@@ -41,6 +42,8 @@ namespace Курсовой_проект.ViewModels
         private string _chapterNumberText = string.Empty;
         private string _chapterTitleText = string.Empty;
         private string _chapterSubtitleText = string.Empty;
+
+        public HateOverlayController HateOverlay { get; } = new HateOverlayController();
 
         public event Action<int, double>? ScreenShakeRequested;
 
@@ -225,13 +228,23 @@ namespace Курсовой_проект.ViewModels
         private void UpdateChapterHeader(DialogueStep step)
         {
             string sourceText = step.Text ?? string.Empty;
-            bool act2Detected = step.Id >= 1000
+            bool act3Detected = step.Id >= 2000
+                || sourceText.StartsWith("АКТ 3", StringComparison.OrdinalIgnoreCase)
+                || sourceText.StartsWith("АКТ III", StringComparison.OrdinalIgnoreCase);
+
+            bool act2Detected = !act3Detected && (step.Id >= 1000
                 || sourceText.StartsWith("АКТ 2", StringComparison.OrdinalIgnoreCase)
-                || sourceText.StartsWith("АКТ II", StringComparison.OrdinalIgnoreCase);
+                || sourceText.StartsWith("АКТ II", StringComparison.OrdinalIgnoreCase));
 
-            IsAct2 = act2Detected;
+            IsAct2 = act2Detected || act3Detected;
 
-            if (act2Detected)
+            if (act3Detected)
+            {
+                ChapterNumberText = "АКТ III";
+                ChapterTitleText = "Срок годности";
+                ChapterSubtitleText = string.Empty;
+            }
+            else if (act2Detected)
             {
                 ChapterNumberText = "АКТ II";
                 ChapterTitleText = "Консервация";
@@ -247,6 +260,8 @@ namespace Курсовой_проект.ViewModels
 
         private void TriggerSceneEffects(DialogueStep step, bool allowShake)
         {
+            HateOverlay.UpdateForDialogueId(step.Id);
+
             if (!allowShake) return;
 
             string bg = step.BackgroundPath ?? string.Empty;
@@ -566,6 +581,7 @@ namespace Курсовой_проект.ViewModels
         private void ExecuteHistory(object? parameter)
         {
             PauseAndFinishCurrentText();
+            HateOverlay.IsActive = false;
             _mainViewModel.CurrentView = new HistoryViewModel(_mainViewModel, this, _dialogueHistoryLog);
         }
 
@@ -574,6 +590,7 @@ namespace Курсовой_проект.ViewModels
             _textTimer.Stop();
             _autoReadDelayTimer.Stop();
             _skipTimer.Stop();
+            HateOverlay.IsActive = false;
             IsAutoReadActive = false;
             IsSkipActive = false;
         }
@@ -581,6 +598,7 @@ namespace Курсовой_проект.ViewModels
         private void ExecuteSave(object? parameter)
         {
             PauseAndFinishCurrentText();
+            HateOverlay.IsActive = false;
             SaveReadHistory();
             _mainViewModel.CurrentView = new LoadMenuViewModel(_mainViewModel, this, _currentStepIndex);
         }
@@ -588,6 +606,7 @@ namespace Курсовой_проект.ViewModels
         private void ExecuteOpenLoadMenu(object? parameter)
         {
             PauseAndFinishCurrentText();
+            HateOverlay.IsActive = false;
             SaveReadHistory();
             _mainViewModel.CurrentView = new LoadMenuViewModel(_mainViewModel, this);
         }
@@ -595,6 +614,7 @@ namespace Курсовой_проект.ViewModels
         private void ExecuteOpenSettings(object? parameter)
         {
             PauseAndFinishCurrentText();
+            HateOverlay.IsActive = false;
             _mainViewModel.CurrentView = new SettingsViewModel(_mainViewModel, this);
         }
 
@@ -606,6 +626,7 @@ namespace Курсовой_проект.ViewModels
 
             if (confirmed)
             {
+                HateOverlay.IsActive = false;
                 SaveReadHistory();
                 _mainViewModel.CurrentView = new MenuViewModel(_mainViewModel);
             }

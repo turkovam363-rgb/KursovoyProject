@@ -15,6 +15,10 @@
 		<None Remove="аудио\bgm_act2_mirror_drone.mp3" />
 		<None Remove="аудио\bgm_act2_night_rain.mp3" />
 		<None Remove="аудио\bgm_act2_scandal.mp3" />
+		<None Remove="аудио\bgm_act3_cold_silence.mp3" />
+		<None Remove="аудио\bgm_act3_isolation.mp3" />
+		<None Remove="аудио\bgm_act3_panic_heartbeat.mp3" />
+		<None Remove="аудио\bgm_act3_wind_rooftop.mp3" />
 		<None Remove="аудио\bg_music.mp3" />
 		<None Remove="аудио\bgm_childhood.mp3" />
 		<None Remove="аудио\bgm_debut_hype.mp3" />
@@ -37,6 +41,9 @@
 		<None Remove="изображения и спрайты\сунхи_акт2_апатия.png" />
 		<None Remove="изображения и спрайты\сунхи_акт2_капюшон.png" />
 		<None Remove="изображения и спрайты\сунхи_акт2_отчаяние.png" />
+		<None Remove="изображения и спрайты\сунхи_акт3_истощение.png" />
+		<None Remove="изображения и спрайты\сунхи_акт3_крыша.png" />
+		<None Remove="изображения и спрайты\сунхи_акт3_психоз.png" />
 		<None Remove="изображения и спрайты\сунхи_дебют.png" />
 		<None Remove="изображения и спрайты\сунхи_обычная.png" />
 		<None Remove="изображения и спрайты\сунхи_радость.png" />
@@ -55,11 +62,19 @@
 		<None Remove="изображения и спрайты\фон_закулисье.jpg" />
 		<None Remove="изображения и спрайты\фон_зеркало_скример.jpg" />
 		<None Remove="изображения и спрайты\фон_кабинет_директора.jpg" />
+		<None Remove="изображения и спрайты\фон_комната_сунхи_темнота.jpeg" />
+		<None Remove="изображения и спрайты\фон_крыша_небо.jpeg" />
+		<None Remove="изображения и спрайты\фон_крыша_ночь.jpeg" />
+		<None Remove="изображения и спрайты\фон_лестница_крыша.jpeg" />
 		<None Remove="изображения и спрайты\фон_ночной_город.jpg" />
 		<None Remove="изображения и спрайты\фон_ночной_магазин.jpg" />
 		<None Remove="изображения и спрайты\фон_общежитие_ночь.jpg" />
 		<None Remove="изображения и спрайты\фон_репетиционная_мрак.jpg" />
+		<None Remove="изображения и спрайты\фон_соен_траур.jpeg" />
 		<None Remove="изображения и спрайты\фон_студия_тренировка.jpg" />
+		<None Remove="изображения и спрайты\фон_хана_траур.jpeg" />
+		<None Remove="изображения и спрайты\фон_черный.jpeg" />
+		<None Remove="изображения и спрайты\фон_экран_травля.jpeg" />
 		<None Remove="изображения и спрайты\хан_акт2_ярость.png" />
 		<None Remove="изображения и спрайты\хан_дебют_недовольный.png" />
 		<None Remove="изображения и спрайты\хан_недовольный.png" />
@@ -89,6 +104,18 @@
 		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</Content>
 		<Content Include="аудио\bgm_act2_scandal.mp3">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="аудио\bgm_act3_cold_silence.mp3">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="аудио\bgm_act3_isolation.mp3">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="аудио\bgm_act3_panic_heartbeat.mp3">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="аудио\bgm_act3_wind_rooftop.mp3">
 		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</Content>
 		<Content Include="аудио\bg_music.mp3">
@@ -127,6 +154,15 @@
 		<Resource Include="изображения и спрайты\сунхи_акт2_отчаяние.png">
 		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
+		<Resource Include="изображения и спрайты\сунхи_акт3_истощение.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\сунхи_акт3_крыша.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\сунхи_акт3_психоз.png">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
 		<Resource Include="изображения и спрайты\фон_ванная_зеркало.jpg">
 		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
@@ -139,6 +175,18 @@
 		<Resource Include="изображения и спрайты\фон_кабинет_директора.jpg">
 		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
+		<Resource Include="изображения и спрайты\фон_комната_сунхи_темнота.jpeg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_крыша_небо.jpeg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_крыша_ночь.jpeg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_лестница_крыша.jpeg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
 		<Resource Include="изображения и спрайты\фон_ночной_магазин.jpg">
 		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
@@ -146,6 +194,18 @@
 		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\фон_репетиционная_мрак.jpg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_соен_траур.jpeg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_хана_траур.jpeg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_черный.jpeg">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="изображения и спрайты\фон_экран_травля.jpeg">
 		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</Resource>
 		<Resource Include="изображения и спрайты\хан_акт2_ярость.png">
