@@ -97,7 +97,7 @@ namespace Курсовой_проект
             IsActive = dialogueId >= 2051 && dialogueId <= 2058;
         }
 
-        private void OnTimerTick(object sender, EventArgs e)
+        private void OnTimerTick(object? sender, EventArgs e)
         {
             Regenerate();
         }
@@ -131,9 +131,9 @@ namespace Курсовой_проект
             ShakeY = _rng.Next(-5, 6);
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
-        private void OnPropertyChanged([CallerMemberName] string name = null)
+        private void OnPropertyChanged([CallerMemberName] string? name = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }

@@ -68,7 +68,9 @@ namespace Курсовой_проект.Services
                             string text = reader.IsDBNull(2) ? string.Empty : reader.GetString(2);
                             bool isChapter = text.StartsWith("АКТ 1", StringComparison.OrdinalIgnoreCase)
                                 || text.StartsWith("АКТ 2", StringComparison.OrdinalIgnoreCase)
-                                || text.StartsWith("АКТ II", StringComparison.OrdinalIgnoreCase);
+                                || text.StartsWith("АКТ II", StringComparison.OrdinalIgnoreCase)
+                                || text.StartsWith("АКТ 3", StringComparison.OrdinalIgnoreCase)
+                                || text.StartsWith("АКТ III", StringComparison.OrdinalIgnoreCase);
 
                             string rawBg = reader.IsDBNull(3) ? string.Empty : reader.GetString(3);
                             string rawMusic = reader.IsDBNull(4) ? string.Empty : reader.GetString(4);

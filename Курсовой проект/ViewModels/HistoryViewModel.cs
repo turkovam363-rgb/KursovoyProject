@@ -14,11 +14,11 @@ namespace Курсовой_проект.ViewModels
 
         public ICommand CloseCommand { get; }
 
-        public HistoryViewModel(MainViewModel mainViewModel, ViewModelBase previousView, List<HistoryItem> history)
+        public HistoryViewModel(MainViewModel mainViewModel, ViewModelBase previousView, List<HistoryItem>? history)
         {
             _mainViewModel = mainViewModel;
             _previousView = previousView;
-            DialogueHistory = history;
+            DialogueHistory = history ?? new List<HistoryItem>();
             CloseCommand = new RelayCommand(CloseHistory);
         }
 

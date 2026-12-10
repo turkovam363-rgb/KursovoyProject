@@ -14,11 +14,16 @@ namespace Курсовой_проект.ViewModels
         private readonly MainViewModel _mainViewModel;
         private readonly ViewModelBase _previousView;
         private string _selectedImagePath = string.Empty;
+        private string _progressText = string.Empty;
         private bool _isPreviewOpen;
 
         public ObservableCollection<GalleryItem> Items { get; } = new ObservableCollection<GalleryItem>();
 
-        public string ProgressText { get; private set; } = string.Empty;
+        public string ProgressText
+        {
+            get => _progressText;
+            private set { if (_progressText != value) { _progressText = value; OnPropertyChanged(); } }
+        }
 
         public string SelectedImagePath
         {
@@ -70,7 +75,6 @@ namespace Курсовой_проект.ViewModels
 
             int unlockedCount = orderedItems.Count(i => i.IsUnlocked);
             ProgressText = $"Открыто: {unlockedCount} / {orderedItems.Count}";
-            OnPropertyChanged(nameof(ProgressText));
         }
 
         private void RegisterImage(string path, bool isRead, Dictionary<string, GalleryItem> map, List<GalleryItem> list)

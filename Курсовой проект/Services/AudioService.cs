@@ -2,7 +2,7 @@
 using System.Diagnostics;
 using System.IO;
 using System.Windows.Media;
-using Курсовой_проект.Models.Курсовой_проект.Models;
+using Курсовой_проект.Models;
 
 namespace Курсовой_проект.Services
 {
